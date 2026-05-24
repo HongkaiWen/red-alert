@@ -30,6 +30,7 @@ interface CardRefs {
   progressBar: Phaser.GameObjects.Graphics;
   readyOverlay: Phaser.GameObjects.Rectangle;
   queueBadge?: Phaser.GameObjects.Text;
+  shortcutHint?: Phaser.GameObjects.Text;
 }
 
 function labelOf(name: string): string {
@@ -103,8 +104,18 @@ export class Sidebar {
         .setInteractive(new Phaser.Geom.Rectangle(0, 0, tabW, tabH), Phaser.Geom.Rectangle.Contains);
       // label 不参与点击，只显示
       this.scene.add.text(left + tabW / 2, top + tabH / 2, t.label, { fontSize: '12px', color: '#cccccc' }).setOrigin(0.5);
-      bg.on('pointerover', () => bg.setStrokeStyle(2, 0xffaa00));
-      bg.on('pointerout', () => bg.setStrokeStyle(1, 0x444466));
+      // 快捷键提示
+      const shortcut = this.scene.add.text(left + tabW / 2, top + tabH + 10, `QWERT`.charAt(i), {
+        fontSize: '10px', color: '#8888aa',
+      }).setOrigin(0.5).setVisible(false);
+      bg.on('pointerover', () => {
+        bg.setStrokeStyle(2, 0xffaa00);
+        shortcut.setVisible(true);
+      });
+      bg.on('pointerout', () => {
+        bg.setStrokeStyle(1, 0x444466);
+        shortcut.setVisible(false);
+      });
       bg.on('pointerup', () => this.setTab(t.key));
       this.tabBtns.set(t.key, bg as unknown as Phaser.GameObjects.Container);
     });
@@ -126,6 +137,44 @@ export class Sidebar {
       if (!def) return;
       kb.addKey(code).on('down', () => this.setTab(def.key));
     });
+    // 1-9 数字键快速点击卡片
+    const numCodes = [
+      Phaser.Input.Keyboard.KeyCodes.ONE,
+      Phaser.Input.Keyboard.KeyCodes.TWO,
+      Phaser.Input.Keyboard.KeyCodes.THREE,
+      Phaser.Input.Keyboard.KeyCodes.FOUR,
+      Phaser.Input.Keyboard.KeyCodes.FIVE,
+      Phaser.Input.Keyboard.KeyCodes.SIX,
+      Phaser.Input.Keyboard.KeyCodes.SEVEN,
+      Phaser.Input.Keyboard.KeyCodes.EIGHT,
+      Phaser.Input.Keyboard.KeyCodes.NINE,
+    ];
+    numCodes.forEach((code, i) => {
+      kb.addKey(code).on('down', () => this.clickCardByIndex(i + 1));
+    });
+  }
+
+  private clickCardByIndex(index: number): void {
+    const visibleCards = this.getVisibleCards();
+    if (index < 1 || index > visibleCards.length) return;
+    const refs = visibleCards[index - 1];
+    const def = refs.kind === 'building'
+      ? BUILDING_DEFS[refs.defName]
+      : this.unitDef(refs.defName);
+    if (!def) return;
+    if (refs.kind === 'building') {
+      this.clickBuildingCard(def as BuildingDef);
+    } else {
+      this.clickUnitCard(def as UnitStats);
+    }
+  }
+
+  private getVisibleCards(): CardRefs[] {
+    const visible: CardRefs[] = [];
+    for (const [key, refs] of this.cards) {
+      if (refs.container.visible) visible.push(refs);
+    }
+    return visible;
   }
 
   private setTab(tab: TabKey): void {
@@ -181,10 +230,21 @@ export class Sidebar {
       new Phaser.Geom.Rectangle(CARD_W / 2, CARD_H / 2, CARD_W, CARD_H),
       Phaser.Geom.Rectangle.Contains,
     );
-    container.on('pointerover', () => bg.setStrokeStyle(1, 0xffaa00));
-    container.on('pointerout', () => bg.setStrokeStyle(1, 0x444466));
+    // 快捷键提示（1-9 数字键）
+    const shortcutHint = this.scene.add.text(CARD_W - 10, CARD_H + 6, '', {
+      fontSize: '10px', color: '#8888aa',
+    }).setOrigin(1, 0).setVisible(false);
+    container.add(shortcutHint);
+    container.on('pointerover', () => {
+      bg.setStrokeStyle(1, 0xffaa00);
+      shortcutHint.setVisible(true);
+    });
+    container.on('pointerout', () => {
+      bg.setStrokeStyle(1, 0x444466);
+      shortcutHint.setVisible(false);
+    });
     return {
-      kind, defName, container, bg, label: labelT, cost: costT, status, progressBar, readyOverlay,
+      kind, defName, container, bg, label: labelT, cost: costT, status, progressBar, readyOverlay, shortcutHint,
     };
   }
 
