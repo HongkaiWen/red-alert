@@ -18,6 +18,12 @@ export class SpriteRenderer {
     // Buildings
     'construction_yard': 'construction_yard',
     'power_plant': 'power_plant',
+    'refinery': 'refinery',
+    'barracks': 'barracks',
+    'war_factory': 'war_factory',
+    // Terrain tiles
+    'grass': 'grass',
+    'ore': 'ore',
   };
 
   private static readonly SIZE_MAP: Record<string, { w: number; h: number }> = {
@@ -35,6 +41,12 @@ export class SpriteRenderer {
     // Buildings: 64x64
     'construction_yard': { w: 64, h: 64 },
     'power_plant': { w: 64, h: 64 },
+    'refinery': { w: 64, h: 64 },
+    'barracks': { w: 64, h: 64 },
+    'war_factory': { w: 64, h: 64 },
+    // Terrain tiles: 64x64
+    'grass': { w: 64, h: 64 },
+    'ore': { w: 64, h: 64 },
   };
 
   /** Get sprite for a unit or building name. Returns null if not found. */

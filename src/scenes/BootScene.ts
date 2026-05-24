@@ -44,6 +44,13 @@ export class BootScene extends Phaser.Scene {
     // Load building sprites
     this.load.image('construction_yard', 'assets/buildings/construction_yard.png');
     this.load.image('power_plant', 'assets/buildings/power_plant.png');
+    this.load.image('refinery', 'assets/buildings/refinery.png');
+    this.load.image('barracks', 'assets/buildings/barracks.png');
+    this.load.image('war_factory', 'assets/buildings/war_factory.png');
+
+    // Load terrain tiles
+    this.load.image('grass', 'assets/tiles/grass.png');
+    this.load.image('ore', 'assets/tiles/ore.png');
     // manifest 加载完成后再排队 audio
     this.load.once('filecomplete-json-voice-manifest', () => {
       const m = this.cache.json.get('voice-manifest') as VoiceManifest | undefined;
