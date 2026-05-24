@@ -151,7 +151,10 @@ export class SelectionSystem {
   }
 
   private commitSelection(entities: Entity[], additive: boolean): void {
-    if (!additive) this.clear();
+    if (!additive) {
+      // When clearing selection, also clear group number display
+      this.clear();
+    }
     for (const e of entities) this.select(e);
     this.emitChange();
   }
@@ -200,7 +203,10 @@ export class SelectionSystem {
     const ctrl = this.ctrlKey.isDown;
     if (ctrl) {
       // 创建编队
-      this.groups.set(n, new Set([...this.selected]));
+      const group = new Set([...this.selected]);
+      this.groups.set(n, group);
+      // Update group number display for all entities
+      this.updateGroupNumbers(n, group);
       return;
     }
     const now = this.scene.time.now;
@@ -226,6 +232,17 @@ export class SelectionSystem {
         cy += e.y;
       }
       this.scene.cameras.main.centerOn(cx / group.size, cy / group.size);
+    }
+  }
+
+  private updateGroupNumbers(groupNum: number, group: Set<Entity>): void {
+    // Clear all group numbers first
+    for (const e of EntityRegistry.instance.all()) {
+      (e as any).setGroupNumber?.(null);
+    }
+    // Set group number for entities in this group
+    for (const e of group) {
+      (e as any).setGroupNumber?.(groupNum);
     }
   }
 }

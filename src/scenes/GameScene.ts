@@ -407,6 +407,8 @@ export class GameScene extends Phaser.Scene {
     // 单位 tick
     for (const e of EntityRegistry.instance.all()) {
       if (e.kind === 'unit') (e as Unit).tick(delta);
+      // 更新受伤闪烁效果
+      (e as any).updateDamageFlash?.(time, delta);
     }
     this.applyUnitRepulsion(delta);
 

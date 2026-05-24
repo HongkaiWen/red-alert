@@ -44,6 +44,9 @@ export abstract class Entity extends Phaser.GameObjects.Container {
   protected nameText?: Phaser.GameObjects.Text;
   protected selectionRing: Phaser.GameObjects.Graphics;
   protected hpBar: Phaser.GameObjects.Graphics;
+  protected groupNumberText?: Phaser.GameObjects.Text;
+  protected damageFlash?: Phaser.GameObjects.Graphics;
+  protected damageFlashTimer = 0;
 
   constructor(scene: Phaser.Scene, kind: EntityKind, faction: Faction, stats: EntityStats, x: number, y: number) {
     super(scene, x, y);
@@ -56,7 +59,17 @@ export abstract class Entity extends Phaser.GameObjects.Container {
     this.bodyShape = this.createBody();
     this.selectionRing = scene.add.graphics();
     this.hpBar = scene.add.graphics();
-    this.add([this.bodyShape, this.selectionRing, this.hpBar]);
+    this.damageFlash = scene.add.graphics();
+    this.groupNumberText = scene.add.text(0, 0, '', {
+      fontSize: '12px',
+      color: '#00ff00',
+      fontStyle: 'bold',
+      stroke: '#000000',
+      strokeThickness: 3,
+    });
+    this.groupNumberText.setOrigin(0.5, 0.5);
+    this.groupNumberText.setVisible(false);
+    this.add([this.bodyShape, this.selectionRing, this.hpBar, this.damageFlash, this.groupNumberText]);
 
     this.refreshSelection();
     this.refreshHpBar();
@@ -77,6 +90,8 @@ export abstract class Entity extends Phaser.GameObjects.Container {
   takeDamage(amount: number): void {
     this.hp = Math.max(0, this.hp - amount);
     this.refreshHpBar();
+    // Trigger damage flash effect
+    this.triggerDamageFlash();
     if (this.hp <= 0) this.onKilled();
   }
 
@@ -130,6 +145,38 @@ export abstract class Entity extends Phaser.GameObjects.Container {
     if (pct < 0.3) color = 0xdd3333;
     this.hpBar.fillStyle(color, 1);
     this.hpBar.fillRect(-r, y, w * pct, h);
+  }
+
+  triggerDamageFlash(): void {
+    this.damageFlashTimer = 150; // 150ms flash duration
+  }
+
+  updateDamageFlash(time: number, delta: number): void {
+    if (!this.damageFlash) return;
+    if (this.damageFlashTimer <= 0) {
+      this.damageFlash.clear();
+      return;
+    }
+    this.damageFlashTimer -= delta;
+    const intensity = Math.min(1, this.damageFlashTimer / 50);
+    const alpha = intensity * 0.5;
+    this.damageFlash.clear();
+    this.damageFlash.fillStyle(0xff0000, alpha);
+    const r = this.selectRadius();
+    this.damageFlash.fillCircle(0, 0, r);
+  }
+
+  setGroupNumber(num: number | null): void {
+    if (!this.groupNumberText) return;
+    if (num === null) {
+      this.groupNumberText.setVisible(false);
+    } else {
+      this.groupNumberText.setText(num.toString());
+      this.groupNumberText.setVisible(true);
+      // Position above the unit
+      const r = this.selectRadius();
+      this.groupNumberText.setPosition(0, -r - 12);
+    }
   }
 
   protected selectRadius(): number {
