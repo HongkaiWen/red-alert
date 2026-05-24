@@ -1,0 +1,240 @@
+{
+  "voices": {
+    "allies": "zh-CN-YunyangNeural",
+    "soviet": "zh-CN-YunjianNeural",
+    "eva": "zh-CN-XiaoxiaoNeural"
+  },
+  "lines": [
+    {
+      "faction": "allies",
+      "id": "select_01",
+      "text": "听候差遣",
+      "category": "select",
+      "file": "allies/select_01.mp3"
+    },
+    {
+      "faction": "allies",
+      "id": "select_02",
+      "text": "随时待命",
+      "category": "select",
+      "file": "allies/select_02.mp3"
+    },
+    {
+      "faction": "allies",
+      "id": "select_03",
+      "text": "盟军单位就位",
+      "category": "select",
+      "file": "allies/select_03.mp3"
+    },
+    {
+      "faction": "allies",
+      "id": "select_04",
+      "text": "请下达指令",
+      "category": "select",
+      "file": "allies/select_04.mp3"
+    },
+    {
+      "faction": "allies",
+      "id": "move_01",
+      "text": "了解",
+      "category": "move",
+      "file": "allies/move_01.mp3"
+    },
+    {
+      "faction": "allies",
+      "id": "move_02",
+      "text": "明白",
+      "category": "move",
+      "file": "allies/move_02.mp3"
+    },
+    {
+      "faction": "allies",
+      "id": "move_03",
+      "text": "马上出发",
+      "category": "move",
+      "file": "allies/move_03.mp3"
+    },
+    {
+      "faction": "allies",
+      "id": "move_04",
+      "text": "前往目标",
+      "category": "move",
+      "file": "allies/move_04.mp3"
+    },
+    {
+      "faction": "allies",
+      "id": "attack_01",
+      "text": "锁定目标",
+      "category": "attack",
+      "file": "allies/attack_01.mp3"
+    },
+    {
+      "faction": "allies",
+      "id": "attack_02",
+      "text": "正在交战",
+      "category": "attack",
+      "file": "allies/attack_02.mp3"
+    },
+    {
+      "faction": "allies",
+      "id": "attack_03",
+      "text": "开火",
+      "category": "attack",
+      "file": "allies/attack_03.mp3"
+    },
+    {
+      "faction": "soviet",
+      "id": "select_01",
+      "text": "同志",
+      "category": "select",
+      "file": "soviet/select_01.mp3"
+    },
+    {
+      "faction": "soviet",
+      "id": "select_02",
+      "text": "听令",
+      "category": "select",
+      "file": "soviet/select_02.mp3"
+    },
+    {
+      "faction": "soviet",
+      "id": "select_03",
+      "text": "为苏维埃服务",
+      "category": "select",
+      "file": "soviet/select_03.mp3"
+    },
+    {
+      "faction": "soviet",
+      "id": "select_04",
+      "text": "准备战斗",
+      "category": "select",
+      "file": "soviet/select_04.mp3"
+    },
+    {
+      "faction": "soviet",
+      "id": "move_01",
+      "text": "执行命令",
+      "category": "move",
+      "file": "soviet/move_01.mp3"
+    },
+    {
+      "faction": "soviet",
+      "id": "move_02",
+      "text": "为了祖国",
+      "category": "move",
+      "file": "soviet/move_02.mp3"
+    },
+    {
+      "faction": "soviet",
+      "id": "move_03",
+      "text": "前进",
+      "category": "move",
+      "file": "soviet/move_03.mp3"
+    },
+    {
+      "faction": "soviet",
+      "id": "move_04",
+      "text": "出发",
+      "category": "move",
+      "file": "soviet/move_04.mp3"
+    },
+    {
+      "faction": "soviet",
+      "id": "attack_01",
+      "text": "消灭敌人",
+      "category": "attack",
+      "file": "soviet/attack_01.mp3"
+    },
+    {
+      "faction": "soviet",
+      "id": "attack_02",
+      "text": "为苏维埃而战",
+      "category": "attack",
+      "file": "soviet/attack_02.mp3"
+    },
+    {
+      "faction": "soviet",
+      "id": "attack_03",
+      "text": "开火",
+      "category": "attack",
+      "file": "soviet/attack_03.mp3"
+    },
+    {
+      "faction": "eva",
+      "id": "build_complete",
+      "text": "建造完成",
+      "category": "build_complete",
+      "file": "eva/build_complete.mp3"
+    },
+    {
+      "faction": "eva",
+      "id": "unit_ready",
+      "text": "单位就绪",
+      "category": "unit_ready",
+      "file": "eva/unit_ready.mp3"
+    },
+    {
+      "faction": "eva",
+      "id": "low_credits",
+      "text": "资金不足",
+      "category": "low_credits",
+      "file": "eva/low_credits.mp3"
+    },
+    {
+      "faction": "eva",
+      "id": "low_power",
+      "text": "电力不足",
+      "category": "low_power",
+      "file": "eva/low_power.mp3"
+    },
+    {
+      "faction": "eva",
+      "id": "base_attack",
+      "text": "基地受到攻击",
+      "category": "base_attack",
+      "file": "eva/base_attack.mp3"
+    },
+    {
+      "faction": "eva",
+      "id": "nuke_ready",
+      "text": "核弹井就绪",
+      "category": "nuke_ready",
+      "file": "eva/nuke_ready.mp3"
+    },
+    {
+      "faction": "eva",
+      "id": "nuke_launch",
+      "text": "核弹发射",
+      "category": "nuke_launch",
+      "file": "eva/nuke_launch.mp3"
+    },
+    {
+      "faction": "eva",
+      "id": "lightning_ready",
+      "text": "闪电风暴就绪",
+      "category": "lightning_ready",
+      "file": "eva/lightning_ready.mp3"
+    },
+    {
+      "faction": "eva",
+      "id": "lightning_launch",
+      "text": "闪电风暴启动",
+      "category": "lightning_launch",
+      "file": "eva/lightning_launch.mp3"
+    },
+    {
+      "faction": "eva",
+      "id": "victory",
+      "text": "胜利",
+      "category": "victory",
+      "file": "eva/victory.mp3"
+    },
+    {
+      "faction": "eva",
+      "id": "defeat",
+      "text": "任务失败",
+      "category": "defeat",
+      "file": "eva/defeat.mp3"
+    }
+  ]
+}
