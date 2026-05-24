@@ -1,0 +1,21 @@
+{
+  "name": "red-alert",
+  "private": true,
+  "version": "0.0.1",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "voice": "node scripts/generate-voice.mjs"
+  },
+  "dependencies": {
+    "phaser": "^3.80.1"
+  },
+  "devDependencies": {
+    "node-edge-tts": "^1.2.10",
+    "typescript": "^5.4.5",
+    "vite": "^5.2.11"
+  }
+}
