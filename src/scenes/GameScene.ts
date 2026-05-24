@@ -20,6 +20,7 @@ import { UnitProductionQueue } from '../systems/UnitProduction';
 import { SuperWeaponSystem } from '../systems/SuperWeapon';
 import { RepairSystem } from '../systems/Repair';
 import { VoiceSystem } from '../systems/Voice';
+import { SaveManager } from '../systems/SaveManager';
 import { AIPlayer } from '../ai/AIPlayer';
 
 export class GameScene extends Phaser.Scene {
@@ -205,6 +206,20 @@ export class GameScene extends Phaser.Scene {
     this.input.keyboard?.on('keydown-M', () => {
       const muted = this.voice.toggleMuted();
       this.scene.get(SCENE_KEYS.UI).events.emit('voice-muted', muted);
+    });
+
+    // Ctrl+S：保存游戏
+    const sKey = this.input.keyboard?.addKey(Phaser.Input.Keyboard.KeyCodes.S);
+    const ctrlKey = this.input.keyboard?.addKey(Phaser.Input.Keyboard.KeyCodes.CTRL);
+    sKey?.on('down', () => {
+      if (!ctrlKey?.isDown) return;
+      const result = SaveManager.saveGame(this);
+      const uiScene = this.scene.get(SCENE_KEYS.UI);
+      if (result.success) {
+        this.events.emit('toast', '游戏已保存');
+      } else {
+        this.events.emit('toast', result.message || '保存失败');
+      }
     });
 
     this.events.emit('map-ready');
