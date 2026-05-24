@@ -27,6 +27,23 @@ export class BootScene extends Phaser.Scene {
   preload(): void {
     this.generatePlaceholderTextures();
     this.load.json('voice-manifest', 'assets/voice/manifest.json');
+
+    // Load unit sprites
+    this.load.image('gi', 'assets/units/gi.png');
+    this.load.image('rocketeer', 'assets/units/rocketeer.png');
+    this.load.image('engineer_a', 'assets/units/engineer_a.png');
+    this.load.image('engineer_s', 'assets/units/engineer_s.png');
+    this.load.image('conscript', 'assets/units/conscript.png');
+    this.load.image('flak_trooper', 'assets/units/flak_trooper.png');
+    this.load.image('tesla_trooper', 'assets/units/tesla_trooper.png');
+    this.load.image('grizzly', 'assets/units/grizzly.png');
+    this.load.image('rhino', 'assets/units/rhino.png');
+    this.load.image('harvester_allies', 'assets/units/harvester.png');
+    this.load.image('harvester_soviet', 'assets/units/harvester.png');
+
+    // Load building sprites
+    this.load.image('construction_yard', 'assets/buildings/construction_yard.png');
+    this.load.image('power_plant', 'assets/buildings/power_plant.png');
     // manifest 加载完成后再排队 audio
     this.load.once('filecomplete-json-voice-manifest', () => {
       const m = this.cache.json.get('voice-manifest') as VoiceManifest | undefined;

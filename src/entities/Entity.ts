@@ -40,7 +40,7 @@ export abstract class Entity extends Phaser.GameObjects.Container {
   /** 命令模式：guard 自动反击、hold 不主动、aggressive 追击 */
   commandMode: 'guard' | 'hold' | 'aggressive' = 'guard';
 
-  protected bodyShape: Phaser.GameObjects.Graphics;
+  protected bodyShape: Phaser.GameObjects.Graphics | Phaser.GameObjects.Container;
   protected nameText?: Phaser.GameObjects.Text;
   protected selectionRing: Phaser.GameObjects.Graphics;
   protected hpBar: Phaser.GameObjects.Graphics;
@@ -79,7 +79,7 @@ export abstract class Entity extends Phaser.GameObjects.Container {
     this.updateTilePos();
   }
 
-  protected abstract createBody(): Phaser.GameObjects.Graphics;
+  protected abstract createBody(): Phaser.GameObjects.Graphics | Phaser.GameObjects.Container;
 
   setSelected(v: boolean): void {
     if (this.selected === v) return;
