@@ -14,6 +14,8 @@ export interface BuildingStats extends EntityStats {
 
 export class Building extends Entity {
   readonly buildingStats: BuildingStats;
+  underConstruction = true;
+  constructionElapsed = 0;
 
   constructor(scene: Phaser.Scene, faction: Faction, stats: BuildingStats, tileX: number, tileY: number) {
     const wx = tileX * TILE_SIZE + (stats.footprint.w * TILE_SIZE) / 2;
@@ -43,6 +45,36 @@ export class Building extends Entity {
 
   protected selectRadius(): number {
     return Math.max(this.stats.footprint.w, this.stats.footprint.h) * TILE_SIZE / 2 + 2;
+  }
+
+  updateConstruction(deltaMs: number): void {
+    if (!this.underConstruction) return;
+    this.constructionElapsed += deltaMs;
+    if (this.constructionElapsed >= this.buildingStats.buildTimeMs) {
+      this.underConstruction = false;
+      this.constructionElapsed = this.buildingStats.buildTimeMs;
+    }
+    this.refreshHpBar(); // Reuse hp bar for construction progress
+  }
+
+  protected override refreshHpBar(): void {
+    this.hpBar.clear();
+    if (this.underConstruction) {
+      // Show construction progress
+      const r = this.selectRadius();
+      const w = r * 2;
+      const h = 4;
+      const y = -r - 8;
+      const pct = Math.min(1, this.constructionElapsed / this.buildingStats.buildTimeMs);
+      this.hpBar.fillStyle(0x000000, 0.8);
+      this.hpBar.fillRect(-r, y, w, h);
+      // Yellow progress bar for construction
+      this.hpBar.fillStyle(0xffcc00, 1);
+      this.hpBar.fillRect(-r, y, w * pct, h);
+      return;
+    }
+    // Use parent's hp bar logic for completed buildings
+    super.refreshHpBar();
   }
 
   protected override onKilled(): void {

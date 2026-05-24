@@ -409,6 +409,8 @@ export class GameScene extends Phaser.Scene {
       if (e.kind === 'unit') (e as Unit).tick(delta);
       // 更新受伤闪烁效果
       (e as any).updateDamageFlash?.(time, delta);
+      // 更新建造进度
+      if (e.kind === 'building') (e as Building).updateConstruction(delta);
     }
     this.applyUnitRepulsion(delta);
 
