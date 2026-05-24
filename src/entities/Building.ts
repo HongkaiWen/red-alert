@@ -2,6 +2,7 @@ import Phaser from 'phaser';
 import { Entity, EntityRegistry, type EntityStats, type Faction } from './Entity';
 import { TILE_SIZE } from '../world/Map';
 import { drawBuildingIcon } from '../render/Icons';
+import { SpriteRenderer } from '../render/Sprites';
 
 export interface BuildingStats extends EntityStats {
   /** 产出/消耗的电力（正数产出，负数消耗） */
@@ -37,10 +38,22 @@ export class Building extends Entity {
     EntityRegistry.instance.add(this);
   }
 
-  protected createBody(): Phaser.GameObjects.Graphics {
-    const g = this.scene.add.graphics();
-    drawBuildingIcon(g, this.stats.name, this.stats.footprint.w, this.stats.footprint.h, this.faction);
-    return g;
+  protected createBody(): Phaser.GameObjects.Container {
+    const container = this.scene.add.container(0, 0);
+
+    // Try to load sprite first
+    const sprite = SpriteRenderer.getSprite(this.scene, this.stats.name);
+    if (sprite) {
+      container.add(sprite);
+      (container as any).sprite = sprite;
+    } else {
+      const g = this.scene.add.graphics();
+      drawBuildingIcon(g, this.stats.name, this.stats.footprint.w, this.stats.footprint.h, this.faction);
+      container.add(g);
+      (container as any).graphics = g;
+    }
+
+    return container;
   }
 
   protected selectRadius(): number {

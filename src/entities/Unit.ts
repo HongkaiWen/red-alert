@@ -4,6 +4,7 @@ import { TILE_SIZE } from '../world/Map';
 import type { TilePoint } from '../systems/Pathfinding';
 import type { UnitStats } from '../config/units';
 import { drawUnitIcon } from '../render/Icons';
+import { SpriteRenderer } from '../render/Sprites';
 
 export type { UnitStats } from '../config/units';
 export type { UnitArchetype } from '../config/units';
@@ -26,10 +27,25 @@ export class Unit extends Entity {
     EntityRegistry.instance.add(this);
   }
 
-  protected createBody(): Phaser.GameObjects.Graphics {
-    const g = this.scene.add.graphics();
-    drawUnitIcon(g, this.stats.name, this.faction);
-    return g;
+  protected createBody(): Phaser.GameObjects.Container {
+    const container = this.scene.add.container(0, 0);
+
+    // Try to load sprite first
+    const sprite = SpriteRenderer.getSprite(this.scene, this.stats.name);
+    if (sprite) {
+      // Add sprite to container
+      container.add(sprite);
+      // Store reference
+      (container as any).sprite = sprite;
+    } else {
+      // Fallback to procedural graphics
+      const g = this.scene.add.graphics();
+      drawUnitIcon(g, this.stats.name, this.faction);
+      container.add(g);
+      (container as any).graphics = g;
+    }
+
+    return container;
   }
 
   /** 设置一条新路径（覆盖旧路径） */
